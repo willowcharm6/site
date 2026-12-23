@@ -182,9 +182,9 @@ const ShelfPortfolio = () => {
       top: '58.5%', 
       width: '11%',
       label: 'MailClub',
-      description: 'Subscribe to my mail club!',
+      description: 'Nothing here yet, but check back soon!',
       image: snailshell2,
-      path: '/mailclub'
+      // path: '/mailclub'
     },
     { 
       id: 'sunglasses', 
