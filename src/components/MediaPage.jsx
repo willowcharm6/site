@@ -4,20 +4,23 @@ import { useNavigate } from 'react-router-dom';
 const VLOGS_URL = '#'; 
 
 const doodles = [
-  { label: 'star', top: '3%', left: '6%', size: 90, rotate: -12 },
-  { label: 'sound waves', top: '6%', left: '82%', size: 120, rotate: 8 },
-  { label: 'headphones', top: '16%', left: '3%', size: 110, rotate: 10 },
-  { label: 'squiggle', top: '22%', left: '88%', size: 90, rotate: -20 },
-  { label: 'music note', top: '33%', left: '5%', size: 80, rotate: 15 },
-  { label: 'heart', top: '40%', left: '90%', size: 80, rotate: 12 },
-  { label: 'cassette', top: '48%', left: '2%', size: 120, rotate: -8 },
-  { label: 'sparkle', top: '55%', left: '85%', size: 90, rotate: 0 },
-  { label: 'flower', top: '63%', left: '4%', size: 100, rotate: 18 },
-  { label: 'lightning', top: '70%', left: '91%', size: 80, rotate: -15 },
-  { label: 'speech bubble', top: '79%', left: '3%', size: 110, rotate: -6 },
-  { label: 'sun', top: '86%', left: '84%', size: 110, rotate: 10 },
-  { label: 'arrow', top: '93%', left: '10%', size: 90, rotate: 25 },
-  { label: 'cloud', top: '95%', left: '70%', size: 100, rotate: -5 }
+  { label: 'star', src: '/images/doodles/star1.png', top: '2%', left: '17%', size: 120, rotate: -12 },
+  { label: 'star3', src: '/images/doodles/star3.png', top: '8%', left: '35%', size: 150, rotate: 1 },
+  { label: 'star2', src: '/images/doodles/star2.png', top: '10%', left: '65%', size: 130, rotate: 18 },
+  { label: 'music note', src: '/images/doodles/musicnote.png', top: '13%', left: '-1%', size: 250, rotate: 15 },
+  { label: 'sparkle', src: '/images/doodles/sparkle.png', top: '28%', left: '2%', size: 320, rotate: 0 },
+  { label: 'arrow', src: '/images/doodles/arrow.png', top: '42%', left: '-2%', size: 400, rotate: 5},
+  { label: 'cassette', src: '/images/doodles/cassette.png', top: '62%', left: '7%', size: 300, rotate: -8 },  
+  { label: 'picture', src: '/images/doodles/picture.png', top: '74%', left: '-3%', size: 360, rotate: -6 },  
+  { label: 'flower', src: '/images/doodles/flower.png', top: '92%', left: '12%', size: 200, rotate: 18 },
+  
+  { label: 'sound waves', src: '/images/doodles/soundwave.png', top: '-4%', left: '65%', size: 450, rotate: 8 },
+  { label: 'lightning', src: '/images/doodles/lightning.png', top: '20%', left: '78%', size: 200, rotate: -20 },  
+  { label: 'heart', src: '/images/doodles/heart.png', top: '34%', left: '75%', size: 400, rotate: 12 },  
+  { label: 'cloud', src: '/images/doodles/cloud.png', top: '50%', left: '54%', size: 400, rotate: -5 },
+  { label: 'headphones', src: '/images/doodles/headphones.png', top: '64%', left: '67%', size: 450, rotate: 10 },
+  { label: 'sun', src: '/images/doodles/sun.png', top: '86%', left: '84%', size: 200, rotate: 10 },  
+  { label: 'squiggle', src: '/images/doodles/scribble.png', top: '85%', left: '47%', size: 400, rotate: -90 }
 ];
 
 const FREQ_MIN = 88;
@@ -58,18 +61,15 @@ const stations = [
 ];
 
 const canvaEvents = [
-  { id: 1, title: 'Event name', date: 'Month Year', place: 'Location', description: 'What you did: workshop, table, talk, or collab.', photo: null },
-  { id: 2, title: 'Event name', date: 'Month Year', place: 'Location', description: 'What you did at this event.', photo: null },
-  { id: 3, title: 'Event name', date: 'Month Year', place: 'Location', description: 'What you did at this event.', photo: null },
-  { id: 4, title: 'Event name', date: 'Month Year', place: 'Location', description: 'What you did at this event.', photo: null },
-  { id: 5, title: 'Event name', date: 'Month Year', place: 'Location', description: 'What you did at this event.', photo: null },
-  { id: 6, title: 'Event name', date: 'Month Year', place: 'Location', description: 'What you did at this event.', photo: null }
+  { id: 1, title: 'Create Custom Posters with Canva', date: 'Oct 2026', place: 'Northwestern', description: 'Taught a workshop on how to find and modify Canva templates and worked with The Garage to provide poster printing services as an end of workshop take home.', photo: 'images/events/Poster-event.png' },
+  { id: 2, title: 'SASE Portfolio Making Workshop', date: 'Nov 2026', place: 'Northwestern', description: 'Taught a workshop on how to create a professional portfolio using Canva websites.', photo: 'images/events/SASE-portfolio.png' },
+  { id: 3, title: 'Holiday Card Making Event', date: 'Dec 2026', place: 'Northwestern', description: 'Organized a creative session for making holiday cards and provided Canva print shop coupons for attendees to mail home the cards that they made.', photo: 'images/events/Card-Workshop.png' }
 ];
 
 const hostedEvents = [
-  { id: 1, title: 'Event I hosted', date: 'Month Year', place: 'Location', description: 'What it was, who came, what you organized.', photo: null },
-  { id: 2, title: 'Event I hosted', date: 'Month Year', place: 'Location', description: 'What it was, who came, what you organized.', photo: null },
-  { id: 3, title: 'Event I hosted', date: 'Month Year', place: 'Location', description: 'What it was, who came, what you organized.', photo: null }
+  { id: 1, title: "Lunar? I hardly know 'er!", date: 'Feb 2026', place: 'Northwestern', description: 'Celebration of lunar new year since this is a holiday traditionally celebrated with family and friends. I provided food and people were able to mingle and meet new friends.', photo: null },
+  { id: 2, title: 'Asharmaine Birthday', date: 'June 2026', place: 'The Garage', description: 'A duo birthday party for me and my friend as we have summer birthdays. There were many crafts and everyone left with their own paper hat.', photo: 'images/events/Asharmaine.png' },
+  { id: 3, title: 'Housewarming', date: 'Oct 2026', place: 'Northwestern', description: 'A housewarming party to celebrate the new offcampus home.', photo: 'images/events/housewarming.png' }
 ];
 
 /* ---------- helpers ---------- */
@@ -336,19 +336,29 @@ const MediaPage = () => {
       overflowY: 'auto',
       boxShadow: `8px 8px 0 ${INK}`
     },
-    modalPhoto: { width: '100%', aspectRatio: '16 / 10', objectFit: 'cover', borderRadius: '10px', display: 'block' },
+    modalPhoto: { 
+        width: '100%', 
+        aspectRatio: '16 / 9', 
+        objectFit: 'cover', 
+        borderRadius: '10px', 
+        display: 'block' 
+    },
     closeButton: {
-      position: 'absolute',
-      top: '10px',
-      right: '10px',
-      background: 'white',
-      border: `2px solid ${INK}`,
-      borderRadius: '50%',
-      width: '36px',
-      height: '36px',
-      fontSize: '22px',
-      cursor: 'pointer',
-      zIndex: 2
+        position: 'absolute',
+        top: '10px',
+        right: '10px',
+        background: 'white',
+        border: `2px solid ${INK}`,
+        borderRadius: '50%',
+        width: '36px',
+        height: '36px',
+        padding: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: INK,
+        cursor: 'pointer',
+        zIndex: 2    
     },
 
     /* more */
@@ -378,8 +388,15 @@ const MediaPage = () => {
   return (
     <div style={styles.page}>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap');
         html, body { scrollbar-width: none; -ms-overflow-style: none; }
         html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+        button.close-btn:focus, button.close-btn:focus-visible { outline: none; }
+        button.close-btn:focus-visible { box-shadow: 0 0 0 3px white, 0 0 0 5px ${INK}; }
+
+        html, body { scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+        
         @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap');
         @keyframes onAirPulse {
           0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,107,0.6); }
@@ -488,7 +505,7 @@ const MediaPage = () => {
         <section>
           <h2 style={styles.sectionTitle}>Events</h2>
           <div style={styles.tabs}>
-            <button style={styles.tab(tab === 'canva')} onClick={() => setTab('canva')}>Canva Ambassador</button>
+            <button style={styles.tab(tab === 'canva')} onClick={() => setTab('canva')}>Campus Canvassador</button>
             <button style={styles.tab(tab === 'hosted')} onClick={() => setTab('hosted')}>Events I Hosted</button>
           </div>
           <div style={styles.grid}>
@@ -503,7 +520,7 @@ const MediaPage = () => {
                 {ev.photo ? (
                   <img src={ev.photo} alt={ev.title} style={styles.thumb} />
                 ) : (
-                  <div style={{ ...dashed(), ...styles.thumb }}>photo</div>
+                  <div style={{ ...dashed(), ...styles.thumb }}></div>
                 )}
                 <h3 style={styles.cardTitle}>{ev.title}</h3>
                 <p style={styles.cardMeta}>{ev.date}</p>
@@ -522,7 +539,7 @@ const MediaPage = () => {
               onMouseEnter={hoverOn}
               onMouseLeave={hoverOff}
             >
-              <IconSlot label="camera" size={44} />
+              <IconSlot label="camera" src="images/camera.png" size={44} />
               Photography
             </button>
             <a
@@ -544,11 +561,15 @@ const MediaPage = () => {
       {activeEvent && (
         <div style={styles.overlay} onClick={() => setActiveEvent(null)}>
           <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <button style={styles.closeButton} onClick={() => setActiveEvent(null)}>&times;</button>
+            <button className="close-btn" aria-label="Close" style={styles.closeButton} onClick={() => setActiveEvent(null)}>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 3 L13 13 M13 3 L3 13" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+            </button>
             {activeEvent.photo ? (
               <img src={activeEvent.photo} alt={activeEvent.title} style={styles.modalPhoto} />
             ) : (
-              <div style={{ ...dashed(), ...styles.modalPhoto }}>big photo goes here</div>
+              <div style={{ ...dashed(), ...styles.modalPhoto }}></div>
             )}
             <h3 style={{ fontSize: '1.5rem', margin: '16px 0 4px' }}>{activeEvent.title}</h3>
             <p style={styles.cardMeta}>{activeEvent.date} · {activeEvent.place}</p>

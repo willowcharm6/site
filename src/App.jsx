@@ -192,7 +192,7 @@ const ShelfPortfolio = () => {
       top: '74.5%', 
       width: '13%',
       label: 'Media Experience',
-      description: 'Nothing here yet, but check back soon!',
+      description: 'Radio, events, and everything I make for other people to see and hear.',
       image: sunglasses,
       path: '/Media'
     }
