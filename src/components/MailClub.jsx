@@ -136,7 +136,6 @@ const styles = {
     width: 'min(280px, 60vw)',
     transition: 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
     borderRadius: '4px',
-    zIndex: 100
   },
   buttonGroup: { 
     display: 'flex', 
