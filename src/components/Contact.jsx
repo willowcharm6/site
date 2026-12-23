@@ -12,7 +12,7 @@ const Contact = () => {
 
   const styles = {
     page: {
-      height: '100vh',
+      height: '100dvh',
       width: '100vw',
       display: 'flex',
       flexDirection: 'column',
@@ -20,7 +20,6 @@ const Contact = () => {
       justifyContent: 'center',
       background: '#ffffff',
       position: 'relative',
-      padding: '40px'
     },
     backButton: {
       position: 'absolute',
@@ -56,6 +55,10 @@ const Contact = () => {
 
   return (
     <div style={styles.page}>
+      <style>{`
+        html, body { scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+      `}</style>
       <button onClick={() => navigate('/')} style={styles.backButton}>
         ← Back
       </button>
@@ -78,7 +81,7 @@ const Contact = () => {
             width: '6%',
             height: '9%'
           }}
-          title="Visit my GitHub"
+          title="View my Research"
         />
 
         <a 

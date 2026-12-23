@@ -13,8 +13,6 @@ const MailClub = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const STRIPE_SUB_LINK = "https://buy.stripe.com/dRmbJ29Lre91gQDdWd7kc01";
-  const STRIPE_ONCE_LINK = "https://buy.stripe.com/8x27sM8Hn4yr1VJ2dv7kc02";
 
   // Desktop: Slide left (-110%) and center vertically
   // Mobile: Slide up (-110%) and center horizontally
@@ -38,7 +36,7 @@ const MailClub = () => {
 
   return (
     <div style={styles.page}>
-      <button onClick={() => navigate(-1)} style={styles.backButton}> ← Back</button>
+      <button onClick={() => navigate('/')} style={styles.backButton}> ← Back</button>
 
       <h3 style={{
         position: 'absolute',
@@ -61,12 +59,19 @@ const MailClub = () => {
             margin: '0 0 10px 0',
             color: '#546A7B',
           }}>Mail Club</h3>
-          <p style={{
+          {/* <p style={{
             color: '#6D2E46',
-          }}>Get a physical letter every month!</p>
+          }}>Get a physical letter every month!</p> */}
           <div style={styles.buttonGroup}>
-            <a href={STRIPE_SUB_LINK} style={styles.stripeBtn}>Subscribe ($5/mo)</a>
-            <a href={STRIPE_ONCE_LINK} style={styles.stripeBtnSecondary}>This Month Only ($6)</a>
+            <button
+              style={{ ...styles.stripeBtn, border: 'none', cursor: 'pointer', fontSize: '1rem' }}
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate('/mailroom');
+              }}
+            >
+              Open the mailroom →
+            </button>
           </div>
         </div>
 
@@ -80,8 +85,8 @@ const MailClub = () => {
         />
       </div>
       <div style={styles.donationSection}>
-        <p style={styles.themeText}>March theme: <strong>Dream Big</strong></p>
-        <p style={styles.donationText}>
+        {/* <p style={styles.themeText}>March theme: <strong>Dream Big</strong></p>
+        { <p style={styles.donationText}>
           25% of profits go towards {' '}
           <a 
             href="https://www.thedream.us/" 
@@ -91,7 +96,7 @@ const MailClub = () => {
           >
             thedream.us
           </a>
-        </p>
+        </p> } */}
       </div>
     </div>
   ); 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 
 // Import your images
 import smiski1 from '/images/home/smiski1.png';
@@ -24,10 +24,24 @@ import FormulaPage from './components/FormulaPage';
 import MailClub from './components/MailClub';
 import Aquarium from './components/Aquarium';
 import DrawFish from './components/DrawFish';
+import ResearchPage from './components/ResearchPage';
+import MediaExperience from './components/MediaPage';
+import GalleryPage from './components/GalleryPage';
+import Mailroom from './components/MailroomPage';
+
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 const App = () => {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <ShelfPortfolio />
     </BrowserRouter>
   );
@@ -98,9 +112,9 @@ const ShelfPortfolio = () => {
       top: '16%', 
       width: '8.5%',
       label: 'Projects',
-      description: 'Nothing here yet, but check back soon!',
+      description: 'Check out my materials science and engineering research and projects',
       image: smiski2,
-      // path: '/projects'
+      path: '/ResearchPage'
     },
     { 
       id: 'smiski3', 
@@ -177,10 +191,10 @@ const ShelfPortfolio = () => {
       left: '31%', 
       top: '74.5%', 
       width: '13%',
-      label: 'Gallery',
+      label: 'Media Experience',
       description: 'Nothing here yet, but check back soon!',
       image: sunglasses,
-      //path: '/gallery'
+      path: '/Media'
     }
   ];
 
@@ -356,12 +370,16 @@ const ShelfPortfolio = () => {
     <Routes>
       <Route path="/" element={ShelfView} />
       <Route path="/resume" element={<Resume />} />
+      <Route path="/researchpage" element={<ResearchPage />} />
       <Route path="/aboutme" element={<AboutMe />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/formula" element={<FormulaPage />} />
       <Route path="/mailclub" element={<MailClub />} />
       <Route path="/aquarium" element={<Aquarium />} />
       <Route path="/drawfish" element={<DrawFish />} />
+      <Route path="/media" element={<MediaExperience />} />
+      <Route path="/photography" element={<GalleryPage />} />
+      <Route path="/mailroom" element={<Mailroom />} />
 
     </Routes>
   );

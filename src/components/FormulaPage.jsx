@@ -51,7 +51,7 @@ const LapTimerBoard = () => {
         paddingRight: '10px'
       },
       time: {
-        color: '#ffff00', // Yellow for the "time"
+        color: '#ffff00',
         width: '20%',
         textAlign: 'right'
       }
@@ -59,6 +59,10 @@ const LapTimerBoard = () => {
 
     return (
       <div style={styles.board}>
+        <style>{`
+          @html, body { scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+        `}</style>
         <div style={styles.header}>
           <span>Pos / Driver</span>
           <span>Review / Feedback</span>
@@ -74,6 +78,17 @@ const LapTimerBoard = () => {
       </div>
     );
   };
+
+
+const HarnessPortfolio = () => (
+  <div style={{ width: '100%', maxWidth: '900px', marginTop: '30px' }}>
+    <iframe
+      src="/Charmaine_Guo_Harness_Portfolio.pdf"
+      title="Charmaine Guo Harness Portfolio"
+      style={{ width: '100%', aspectRatio: '16 / 9', border: 'none' }}
+    />
+  </div>
+);
 
 const FormulaPage = () => {
   const navigate = useNavigate();
@@ -298,10 +313,14 @@ const FormulaPage = () => {
 
   return (
     <div style={styles.container}>
+      <h1 style={styles.title}>FSAE Projects Fall 2024 to Current</h1>
+      <HarnessPortfolio />
+      <LapTimerBoard />
+
       <button onClick={() => navigate('/')} style={styles.backButton}> ← Back</button>
 
-      <h1 style={styles.title}>2025 FSAE Projects</h1>
-
+      
+      <h3 style={styles.title}>(For fun!) Fall 2024 to Spring 2025</h3>
       <div style={styles.trackContainer}>
 
         <img src="/images/formula/racetrack.png" alt="Racetrack" style={styles.trackImage} />
@@ -365,7 +384,7 @@ const FormulaPage = () => {
         )}
       </div>
 
-      <LapTimerBoard />
+
 
       {/* Fullscreen Overlay */}
       {fullscreenImage && (
