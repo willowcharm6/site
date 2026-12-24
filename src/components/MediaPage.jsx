@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const VLOGS_URL = '#'; 
@@ -20,7 +20,10 @@ const doodles = [
   { label: 'cloud', src: '/images/doodles/cloud.png', top: '50%', left: '54%', size: 400, rotate: -5 },
   { label: 'headphones', src: '/images/doodles/headphones.png', top: '64%', left: '67%', size: 450, rotate: 10 },
   { label: 'sun', src: '/images/doodles/sun.png', top: '86%', left: '84%', size: 200, rotate: 10 },  
-  { label: 'squiggle', src: '/images/doodles/scribble.png', top: '85%', left: '47%', size: 400, rotate: -90 }
+  { label: 'squiggle', src: '/images/doodles/scribble.png', top: '85%', left: '47%', size: 400, rotate: -90 },
+
+  { label: 'star3', src: '/images/doodles/star3.png', top: '78%', left: '35%', size: 150, rotate: 1 },
+
 ];
 
 const FREQ_MIN = 88;
@@ -61,15 +64,22 @@ const stations = [
 ];
 
 const canvaEvents = [
-  { id: 1, title: 'Create Custom Posters with Canva', date: 'Oct 2026', place: 'Northwestern', description: 'Taught a workshop on how to find and modify Canva templates and worked with The Garage to provide poster printing services as an end of workshop take home.', photo: 'images/events/Poster-event.png' },
-  { id: 2, title: 'SASE Portfolio Making Workshop', date: 'Nov 2026', place: 'Northwestern', description: 'Taught a workshop on how to create a professional portfolio using Canva websites.', photo: 'images/events/SASE-portfolio.png' },
-  { id: 3, title: 'Holiday Card Making Event', date: 'Dec 2026', place: 'Northwestern', description: 'Organized a creative session for making holiday cards and provided Canva print shop coupons for attendees to mail home the cards that they made.', photo: 'images/events/Card-Workshop.png' }
+  { id: 1, title: 'Create Custom Posters with Canva', date: 'Oct 2026', place: 'The Garage', description: 'Taught a workshop on how to find and modify Canva templates and worked with The Garage to provide poster printing services as an end of workshop take home.', photo: 'images/events/Poster-event.png' },
+  { id: 2, title: 'SASE Portfolio Making Workshop', date: 'Nov 2026', place: 'Technological Institute', description: 'Taught a workshop on how to create a professional portfolio using Canva websites.', photo: 'images/events/SASE-portfolio.png' },
+  { id: 3, title: 'Holiday Card Making Event', date: 'Dec 2026', place: 'University Hall', description: 'Organized a creative session for making holiday cards and provided Canva print shop coupons for attendees to mail home the cards that they made.', photo: 'images/events/Card-Workshop.png' }
+];
+
+const SASEEvents = [
+  { id: 1, title: "SASE E-week Lantern Making Event", date: 'May 2025', place: 'Ford Motor Company Engineering Design Center', description: 'Hosted as part of McCormick\'s Engineering Week, we taught attendees how to combine engineering and cultural knowledge by making paper circuits to use in paper lanterns.', photo: 'images/events/SASE-lantern.png' },
+  { id: 2, title: 'SASE CAD Workshop', date: 'Oct 2025', place: 'Technological Institute', description: 'A collaboration with Autodesk Ambassador: Derrick Zhao, we taught attendees how to use Fusion360 CAD over the course of 3 weekly sessions.', photo: 'images/events/SASE-CAD.png' },
+  { id: 3, title: 'SASE Onigiri Fundraiser', date: 'Nov 2026', place: 'Norris Student Center', description: 'Planned and executed a successful fundraiser event to support our community initiatives. Raised $90+ by selling onigiri.', photo: 'images/events/SASE-onigiri.png' }
 ];
 
 const hostedEvents = [
-  { id: 1, title: "Lunar? I hardly know 'er!", date: 'Feb 2026', place: 'Northwestern', description: 'Celebration of lunar new year since this is a holiday traditionally celebrated with family and friends. I provided food and people were able to mingle and meet new friends.', photo: null },
-  { id: 2, title: 'Asharmaine Birthday', date: 'June 2026', place: 'The Garage', description: 'A duo birthday party for me and my friend as we have summer birthdays. There were many crafts and everyone left with their own paper hat.', photo: 'images/events/Asharmaine.png' },
-  { id: 3, title: 'Housewarming', date: 'Oct 2026', place: 'Northwestern', description: 'A housewarming party to celebrate the new offcampus home.', photo: 'images/events/housewarming.png' }
+  { id: 1, title: 'CSA Group Dinner: Craft Night', date: 'Nov 2025', place: 'Northwestern', description: 'Hosted as part of CSA\'s annual group dinners for mentees to find mentors, I planned a craft night with two friends with an intentionally small attendance to encourage meaningful interactions.', photo: 'images/events/CSA.png' },
+  { id: 2, title: "Lunar? I hardly know 'er!", date: 'Feb 2026', place: 'Northwestern', description: 'Celebration of lunar new year since this is a holiday traditionally celebrated with family and friends. I provided food and people were able to mingle and meet new friends.', photo: null },
+  { id: 3, title: 'Asharmaine Birthday', date: 'June 2026', place: 'The Garage', description: 'A duo birthday party for me and my friend as we have summer birthdays. There were many crafts and everyone left with their own paper hat.', photo: 'images/events/Asharmaine.png' },
+  { id: 4, title: 'Housewarming', date: 'Oct 2026', place: 'Garnett Place', description: 'A housewarming party to celebrate the new offcampus home.', photo: 'images/events/housewarming.png' }
 ];
 
 /* ---------- helpers ---------- */
@@ -130,17 +140,9 @@ const MediaPage = () => {
   const navigate = useNavigate();
   const [freq, setFreq] = useState(89.3);
   const [tab, setTab] = useState('canva');
-  const [activeEvent, setActiveEvent] = useState(null);
 
   const tuned = stations.find((s) => Math.abs(s.freq - freq) <= 0.25);
-  const eventList = tab === 'canva' ? canvaEvents : hostedEvents;
-
-  useEffect(() => {
-    if (!activeEvent) return;
-    const onKey = (e) => e.key === 'Escape' && setActiveEvent(null);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [activeEvent]);
+  const eventList = tab === 'canva' ? canvaEvents : tab === 'SASE' ? SASEEvents : hostedEvents;
 
   const styles = {
     page: {
@@ -283,7 +285,12 @@ const MediaPage = () => {
     },
 
     /* events */
-    tabs: { display: 'flex', gap: '10px', marginBottom: '24px', flexWrap: 'wrap' },
+    tabs: { 
+        display: 'flex', 
+        gap: '10px', 
+        marginBottom: '24px', 
+        flexWrap: 'wrap' 
+    },
     tab: (active) => ({
       background: active ? YELLOW : 'white',
       color: INK,
@@ -294,75 +301,49 @@ const MediaPage = () => {
       cursor: 'pointer',
       boxShadow: active ? `3px 3px 0 ${INK}` : 'none'
     }),
-    grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: '22px' },
+    grid: { 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', 
+        gap: '22px' 
+    },
     card: {
-      background: 'white',
-      border: `2px dashed ${INK}`,
-      borderRadius: '14px',
-      padding: '10px',
-      cursor: 'pointer',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '8px',
-      transition: 'transform 0.2s ease'
+        background: 'white',
+        border: `2px dashed ${INK}`,
+        borderRadius: '14px',
+        padding: '10px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px'
     },
-    thumb: { width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: '8px', display: 'block' },
-    cardTitle: { fontWeight: 700, fontSize: '0.95rem', margin: 0 },
-    cardMeta: { color: '#777', fontSize: '0.8rem', margin: 0 },
-    overlay: {
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      width: '100vw',
-      height: '100vh',
-      backgroundColor: 'rgba(128, 128, 128, 0.7)',
-      backdropFilter: 'blur(8px)',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      zIndex: 3000,
-      padding: '20px',
-      boxSizing: 'border-box'
-    },
-    modal: {
-      position: 'relative',
-      background: 'white',
-      border: `3px solid ${INK}`,
-      borderRadius: '18px',
-      padding: '20px',
-      width: '100%',
-      maxWidth: '640px',
-      maxHeight: '90vh',
-      overflowY: 'auto',
-      boxShadow: `8px 8px 0 ${INK}`
-    },
-    modalPhoto: { 
+    thumb: { 
         width: '100%', 
         aspectRatio: '16 / 9', 
         objectFit: 'cover', 
-        borderRadius: '10px', 
+        borderRadius: '8px', 
         display: 'block' 
     },
-    closeButton: {
-        position: 'absolute',
-        top: '10px',
-        right: '10px',
-        background: 'white',
-        border: `2px solid ${INK}`,
-        borderRadius: '50%',
-        width: '36px',
-        height: '36px',
-        padding: 0,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: INK,
-        cursor: 'pointer',
-        zIndex: 2    
+    cardTitle: { 
+        fontWeight: 700, 
+        fontSize: '0.95rem', 
+        margin: 0 
+    },
+    cardMeta: { 
+        color: '#777', 
+        fontSize: '0.8rem', 
+        margin: 0 
+    },
+    cardText: { 
+        margin: 0, 
+        fontSize: '0.85rem', 
+        lineHeight: 1.45, 
+        color: '#444' 
     },
 
-    /* more */
-    tiles: { display: 'flex', flexWrap: 'wrap', gap: '20px' },
+    tiles: { 
+        display: 'flex', 
+        flexWrap: 'wrap', 
+        gap: '20px' 
+    },
     tile: {
       display: 'flex',
       alignItems: 'center',
@@ -381,7 +362,6 @@ const MediaPage = () => {
     }
   };
 
-  const tilt = [-1.5, 1, -0.5, 1.5];
   const hoverOn = (e) => (e.currentTarget.style.transform = 'translate(-2px, -2px)');
   const hoverOff = (e) => (e.currentTarget.style.transform = 'none');
 
@@ -391,13 +371,7 @@ const MediaPage = () => {
         @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap');
         html, body { scrollbar-width: none; -ms-overflow-style: none; }
         html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
-        button.close-btn:focus, button.close-btn:focus-visible { outline: none; }
-        button.close-btn:focus-visible { box-shadow: 0 0 0 3px white, 0 0 0 5px ${INK}; }
 
-        html, body { scrollbar-width: none; -ms-overflow-style: none; }
-        html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
-        
-        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap');
         @keyframes onAirPulse {
           0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,107,0.6); }
           50% { box-shadow: 0 0 22px 6px rgba(255,107,107,0.6); }
@@ -506,25 +480,21 @@ const MediaPage = () => {
           <h2 style={styles.sectionTitle}>Events</h2>
           <div style={styles.tabs}>
             <button style={styles.tab(tab === 'canva')} onClick={() => setTab('canva')}>Campus Canvassador</button>
+            <button style={styles.tab(tab === 'SASE')} onClick={() => setTab('SASE')}>SASE Treasurer</button>
             <button style={styles.tab(tab === 'hosted')} onClick={() => setTab('hosted')}>Events I Hosted</button>
           </div>
           <div style={styles.grid}>
-            {eventList.map((ev, i) => (
-              <div
-                key={ev.id}
-                style={{ ...styles.card, transform: `rotate(${tilt[i % tilt.length]}deg)` }}
-                onClick={() => setActiveEvent(ev)}
-                onMouseEnter={(e) => (e.currentTarget.style.transform = 'rotate(0deg) scale(1.05)')}
-                onMouseLeave={(e) => (e.currentTarget.style.transform = `rotate(${tilt[i % tilt.length]}deg)`)}
-              >
+            {eventList.map((ev) => (
+                <div key={ev.id} style={styles.card}>
                 {ev.photo ? (
-                  <img src={ev.photo} alt={ev.title} style={styles.thumb} />
+                    <img src={ev.photo} alt={ev.title} style={styles.thumb} />
                 ) : (
-                  <div style={{ ...dashed(), ...styles.thumb }}></div>
+                    <div style={{ ...dashed(), ...styles.thumb }}></div>
                 )}
                 <h3 style={styles.cardTitle}>{ev.title}</h3>
-                <p style={styles.cardMeta}>{ev.date}</p>
-              </div>
+                <p style={styles.cardMeta}>{ev.date} · {ev.place}</p>
+                <p style={styles.cardText}>{ev.description}</p>
+                </div>
             ))}
           </div>
         </section>
@@ -556,27 +526,6 @@ const MediaPage = () => {
           </div>
         </section>
       </div>
-
-      {/* Event modal (condensed card → enlarged) */}
-      {activeEvent && (
-        <div style={styles.overlay} onClick={() => setActiveEvent(null)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <button className="close-btn" aria-label="Close" style={styles.closeButton} onClick={() => setActiveEvent(null)}>
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 3 L13 13 M13 3 L3 13" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
-              </svg>
-            </button>
-            {activeEvent.photo ? (
-              <img src={activeEvent.photo} alt={activeEvent.title} style={styles.modalPhoto} />
-            ) : (
-              <div style={{ ...dashed(), ...styles.modalPhoto }}></div>
-            )}
-            <h3 style={{ fontSize: '1.5rem', margin: '16px 0 4px' }}>{activeEvent.title}</h3>
-            <p style={styles.cardMeta}>{activeEvent.date} · {activeEvent.place}</p>
-            <p style={{ lineHeight: 1.55, marginBottom: 0 }}>{activeEvent.description}</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
