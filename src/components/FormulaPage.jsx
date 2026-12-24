@@ -317,7 +317,7 @@ const FormulaPage = () => {
       <HarnessPortfolio />
       <LapTimerBoard />
 
-      <button onClick={() => navigate('/')} style={styles.backButton}> ← Back</button>
+      <button onClick={() => navigate('/')} style={styles.backButton}> ← Home</button>
 
       
       <h3 style={styles.title}>(For fun!) Fall 2024 to Spring 2025</h3>

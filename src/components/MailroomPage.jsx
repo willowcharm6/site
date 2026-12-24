@@ -257,7 +257,6 @@ const MailroomPage = () => {
         .scroller-hide::-webkit-scrollbar { display: none; }
       `}</style>
 
-      {/* Change '/mailclub' to your mail club page's route */}
       <button onClick={() => navigate('/mailclub')} style={styles.backButton}>← Back</button>
 
       <div style={styles.wall}>

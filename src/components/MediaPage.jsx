@@ -77,9 +77,10 @@ const SASEEvents = [
 
 const hostedEvents = [
   { id: 1, title: 'CSA Group Dinner: Craft Night', date: 'Nov 2025', place: 'Northwestern', description: 'Hosted as part of CSA\'s annual group dinners for mentees to find mentors, I planned a craft night with two friends with an intentionally small attendance to encourage meaningful interactions.', photo: 'images/events/CSA.png' },
-  { id: 2, title: "Lunar? I hardly know 'er!", date: 'Feb 2026', place: 'Northwestern', description: 'Celebration of lunar new year since this is a holiday traditionally celebrated with family and friends. I provided food and people were able to mingle and meet new friends.', photo: null },
-  { id: 3, title: 'Asharmaine Birthday', date: 'June 2026', place: 'The Garage', description: 'A duo birthday party for me and my friend as we have summer birthdays. There were many crafts and everyone left with their own paper hat.', photo: 'images/events/Asharmaine.png' },
-  { id: 4, title: 'Housewarming', date: 'Oct 2026', place: 'Garnett Place', description: 'A housewarming party to celebrate the new offcampus home.', photo: 'images/events/housewarming.png' }
+  { id: 2, title: 'Headshots', date: 'Nov 2025', place: 'Kellog', description: 'A professional bonding event for the electrical subteam of Formula SAE. Co-hosted with a teammate, we were able to provide 8+ attendees with free headshots.', photo: 'images/events/headshots.png' },
+  { id: 3, title: "Lunar? I hardly know 'er!", date: 'Feb 2026', place: 'Northwestern', description: 'Celebration of lunar new year since this is a holiday traditionally celebrated with family and friends. I provided food and people were able to mingle and meet new friends.', photo: null },
+  { id: 4, title: 'Asharmaine Birthday', date: 'June 2026', place: 'The Garage', description: 'A duo birthday party for me and my friend as we have summer birthdays. There were many crafts and everyone left with their own paper hat.', photo: 'images/events/Asharmaine.png' },
+  { id: 5, title: 'Housewarming', date: 'Oct 2026', place: 'Garnett Place', description: 'A housewarming party to celebrate the new offcampus home.', photo: 'images/events/housewarming.png' }
 ];
 
 /* ---------- helpers ---------- */
@@ -402,7 +403,7 @@ const MediaPage = () => {
         }
       `}</style>
 
-      <button onClick={() => navigate('/')} style={styles.backButton}>← Back</button>
+      <button onClick={() => navigate('/')} style={styles.backButton}>← Home</button>
 
       {doodles.map((d) => <Doodle key={d.label} {...d} />)}
 
@@ -481,7 +482,7 @@ const MediaPage = () => {
           <div style={styles.tabs}>
             <button style={styles.tab(tab === 'canva')} onClick={() => setTab('canva')}>Campus Canvassador</button>
             <button style={styles.tab(tab === 'SASE')} onClick={() => setTab('SASE')}>SASE Treasurer</button>
-            <button style={styles.tab(tab === 'hosted')} onClick={() => setTab('hosted')}>Events I Hosted</button>
+            <button style={styles.tab(tab === 'hosted')} onClick={() => setTab('hosted')}>Personal/Other</button>
           </div>
           <div style={styles.grid}>
             {eventList.map((ev) => (

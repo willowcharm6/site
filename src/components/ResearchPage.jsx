@@ -338,7 +338,7 @@ const ResearchPage = () => {
       `}</style>
 
       <button onClick={() => navigate('/')} style={styles.backButton}>
-        ← Back
+        ← Home
       </button>
 
       <h1 style={styles.title}>Previous Experience</h1>

@@ -31,7 +31,7 @@ const Resume = () => {
 
   return (
     <div style={styles.container}>
-      <button onClick={() => navigate('/')} style={styles.backButton}>← Back</button>
+      <button onClick={() => navigate('/')} style={styles.backButton}>← Home</button>
       <iframe 
         src="/resume/Charmaine_Guo_Resume.pdf"
         style={styles.iframe}

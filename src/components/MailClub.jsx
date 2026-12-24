@@ -36,7 +36,7 @@ const MailClub = () => {
 
   return (
     <div style={styles.page}>
-      <button onClick={() => navigate('/')} style={styles.backButton}> ← Back</button>
+      <button onClick={() => navigate('/')} style={styles.backButton}> ← Home</button>
 
       <h3 style={{
         position: 'absolute',

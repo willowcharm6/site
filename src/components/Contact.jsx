@@ -60,7 +60,7 @@ const Contact = () => {
         html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
       `}</style>
       <button onClick={() => navigate('/')} style={styles.backButton}>
-        ← Back
+        ← Home
       </button>
 
       <div style={styles.mailboxWrapper}>
